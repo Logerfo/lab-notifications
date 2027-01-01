@@ -70,6 +70,11 @@
             "description": "Show the number of notifications alongside the icon",
             "default": true
           },
+          "lab-notifications.popupNotifications": {
+            "type": "boolean",
+            "description": "Show a pop-up notification when new notifications arrive",
+            "default": false
+          },
           "lab-notifications.url": {
             "type": "string",
             "description": "Gitlab URL",

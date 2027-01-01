@@ -28,6 +28,7 @@ If you're using `gitlab.com`, you don't have to set it.
 {
     "lab-notifications.aligment": "right", // left/right
     "lab-notifications.hideIfNone": true, // true/false
+    "lab-notifications.popupNotifications": false, // true/false, show a pop-up when new notifications arrive
     "lab-notifications.refreshInterval": 300, // seconds
     "lab-notifications.showNumberOfNotifications": true, // true/false
     "lab-notifications.color": ""

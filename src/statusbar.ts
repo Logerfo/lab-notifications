@@ -1,12 +1,12 @@
-import * as pify from 'pify';
-import * as request from 'request';
+import pify = require('pify');
+import request = require('request');
 import * as vscode from 'vscode';
 import Config from './config';
 import Utils from './utils';
 
 class Statusbar {
     bell: vscode.StatusBarItem;
-    config: { color?: string; hideIfNone?: boolean; privateToken?: string; refreshInterval?: number; url?: string; };
+    config: { color?: string; hideIfNone?: boolean; popupNotifications?: boolean; privateToken?: string; refreshInterval?: number; url?: string; };
     all = 0;
     token?: string;
 
@@ -40,6 +40,7 @@ class Statusbar {
 
     async updateState(force?: boolean) {
         if (force || (Date.now() - Utils.state.get('date', 0)) >= (this.config.refreshInterval * 1000)) { // Refresh
+            const previous = Utils.state.get('all') as number | undefined;
             await Utils.state.update('date', Date.now());
             try {
                 const headers = {
@@ -50,8 +51,23 @@ class Statusbar {
                 ]);
                 await Utils.state.update('all', JSON.parse(result[0].body).length);
             } catch (e) { }
+            const current = Utils.state.get('all', 0);
+            if (this.config.popupNotifications && previous !== undefined && current > previous) {
+                this.showPopup(current - previous, current);
+            }
         }
         this.all = Utils.state.get('all', 0);
+    }
+
+    showPopup(newNotifications: number, total: number) {
+        const open = 'Open';
+        const plural = newNotifications > 1 ? 's' : '';
+        vscode.window.showInformationMessage(`Lab Notifications: ${newNotifications} new notification${plural} (${total} total)`, open)
+            .then(selection => {
+                if (selection === open) {
+                    vscode.commands.executeCommand('lab-notifications.openInBrowser');
+                }
+            });
     }
 
     updateText() {
