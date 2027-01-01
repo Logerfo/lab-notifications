@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+New configuration: `lab-notifications.popupNotifications`. When enabled, a pop-up notification is shown whenever new notifications arrive (fixes #18).
+Fixed the build with TypeScript 7.
+
 ## 1.0.0 - 2023-08-26
 Changed the extension name to Lab Notifications.  
 Changed the extension icon.  
