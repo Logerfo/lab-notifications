@@ -10,6 +10,9 @@
         ],
         "sourceMap": true,
         "rootDir": "src",
+        "types": [
+            "node"
+        ],
         /* Strict Type-Checking Option */
         "strict": false,   /* enable all strict type-checking options */
         /* Additional Checks */
